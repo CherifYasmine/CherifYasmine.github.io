@@ -54,7 +54,7 @@
                             <span class="stat-label">Years Experience</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number" data-counter="3">0</span>
+                            <span class="stat-number" data-counter="4">0</span>
                             <span class="stat-label">Companies</span>
                         </div>
                         <div class="stat-item">
@@ -77,6 +77,118 @@
         <section class="experience-timeline section">
             <div class="container">
                 <div class="timeline-container">
+                    <!-- Freelance -->
+                    <div class="timeline-item current fade-in-up" data-year="2026-Present">
+                        <div class="timeline-marker">
+                            <div class="marker-ring"></div>
+                            <div class="marker-dot"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div class="company-info">
+                                    <h3 class="position-title">Freelance Cloud / DevOps Engineer</h3>
+                                    <div class="company-name">
+                                        <i class="fas fa-building"></i>
+                                        Freelance – Multi-tenant SaaS Client
+                                    </div>
+                                    <div class="duration">
+                                        <i class="fas fa-calendar"></i>
+                                        June 2026 – Present
+                                    </div>
+                                    <div class="location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Remote
+                                    </div>
+                                </div>
+                                <div class="company-badge current-badge">
+                                    <i class="fas fa-circle"></i>
+                                    Freelance
+                                </div>
+                            </div>
+
+                            <div class="tech-ecosystem">
+                                <h4><i class="fas fa-code"></i> Tech Stack</h4>
+                                <div class="tech-grid">
+                                    <span class="tech-item devops">Terraform</span>
+                                    <span class="tech-item cloud">ECS Fargate</span>
+                                    <span class="tech-item cloud">ALB</span>
+                                    <span class="tech-item database">RDS PostgreSQL</span>
+                                    <span class="tech-item cloud">Secrets Manager</span>
+                                    <span class="tech-item cloud">ECR</span>
+                                    <span class="tech-item devops">GitHub Actions</span>
+                                    <span class="tech-item devops">Docker</span>
+                                    <span class="tech-item cloud">SSM / ACM</span>
+                                    <span class="tech-item cloud">CloudWatch</span>
+                                </div>
+                            </div>
+
+                            <div class="achievements-section">
+                                <h4><i class="fas fa-trophy"></i> Key Work</h4>
+                                <div class="achievements-grid">
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-network-wired"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Infrastructure as Code</h5>
+                                            <p>Migrating a multi-tenant inventory/asset-tracking application from a single EC2 instance to a containerized AWS architecture: a Terraform-managed VPC across 2 AZs with dev, staging, and prod environments</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Database Migration</h5>
+                                            <p>Migrating the database to RDS PostgreSQL with encryption at rest, automated backups, and a tested restore procedure; moving application secrets to AWS Secrets Manager</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fab fa-docker"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Re-platforming to ECS Fargate</h5>
+                                            <p>Re-platforming the application from EC2 to ECS Fargate behind an Application Load Balancer with health checks and rolling deployments, eliminating manual server management</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-code-branch"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>CI/CD Pipeline</h5>
+                                            <p>Building a GitHub Actions pipeline with build/test on every PR, image builds pushed to ECR on merge, and automated ECS deployments with staging-first promotion</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Security Hardening</h5>
+                                            <p>Closing SSH in favor of SSM Session Manager, tightening security groups, and enforcing HTTPS via ACM</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Observability</h5>
+                                            <p>Adding CloudWatch alarms and structured logging across ECS, ALB, and RDS for full-stack observability</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Current Position -->
                     <div class="timeline-item current fade-in-up" data-year="2023-Present">
                         <div class="timeline-marker">
@@ -111,11 +223,16 @@
                                 <div class="tech-grid">
                                     <span class="tech-item frontend">Angular</span>
                                     <span class="tech-item desktop">Electron</span>
+                                    <span class="tech-item mobile">React Native</span>
                                     <span class="tech-item backend">Python FastAPI</span>
                                     <span class="tech-item testing">Pytest</span>
                                     <span class="tech-item ml">Machine Learning</span>
+                                    <span class="tech-item database">Redis Streams</span>
+                                    <span class="tech-item backend">WebSockets</span>
                                     <span class="tech-item database">MongoDB</span>
-                                    <span class="tech-item cloud">AWS</span>
+                                    <span class="tech-item database">OpenSearch</span>
+                                    <span class="tech-item cloud">AWS (EC2, ECS, Lambda)</span>
+                                    <span class="tech-item cloud">S3 / RDS / ElastiCache</span>
                                     <span class="tech-item devops">Docker</span>
                                 </div>
                             </div>
@@ -129,37 +246,77 @@
                                         </div>
                                         <div class="achievement-content">
                                             <h5>Microservices Architecture</h5>
-                                            <p>Orchestrated Python microservices to control lab instruments end-to-end with standardized health checks & error handling</p>
+                                            <p>Designed a 7-service architecture for real-time lab instrument control, decoupling device drivers from control logic for independent deployment and fault isolation across MS, NIR, and rotating-platform subsystems</p>
                                         </div>
                                     </div>
-                                    
+
                                     <div class="achievement-card">
                                         <div class="achievement-icon">
-                                            <i class="fas fa-rocket"></i>
+                                            <i class="fas fa-plug"></i>
                                         </div>
                                         <div class="achievement-content">
-                                            <h5>Performance Optimization</h5>
-                                            <p>Built high-level Python APIs with 50% reduction in integration effort and device bring-up under 10 minutes</p>
+                                            <h5>Device Integration APIs</h5>
+                                            <p>Built high-level Python APIs over USB/serial with timeouts, retries, and circuit breakers, cutting integration effort by 50% and instrument bring-up to under 10 minutes</p>
                                         </div>
                                     </div>
-                                    
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-stream"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Real-time Telemetry Pipeline</h5>
+                                            <p>Designed a Redis Streams pipeline decoupling instrument producers (MS, NIR, pump pressure, sensors) from multiple consumers, fanning out live data over WebSockets to web and mobile clients</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-users-cog"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Multi-tenant Admin Platform</h5>
+                                            <p>Built a web and mobile admin platform with per-company data isolation, covering onboarding, user management, device assignment, and real-time visibility into scans per company</p>
+                                        </div>
+                                    </div>
+
                                     <div class="achievement-card">
                                         <div class="achievement-icon">
                                             <i class="fas fa-brain"></i>
                                         </div>
                                         <div class="achievement-content">
-                                            <h5>ML Pipelines</h5>
-                                            <p>Delivered reproducible signal-processing/ML pipelines (PCA, RF/SVM/PLS-DA) for real-time analytics</p>
+                                            <h5>Spectroscopy ML Pipeline</h5>
+                                            <p>Built and productionized an end-to-end pipeline (preprocessing, ML classification, interactive web UI) that replaced manual spectral inspection, cutting analyst turnaround from minutes to seconds</p>
                                         </div>
                                     </div>
-                                    
+
                                     <div class="achievement-card">
                                         <div class="achievement-icon">
-                                            <i class="fas fa-chart-line"></i>
+                                            <i class="fas fa-heartbeat"></i>
                                         </div>
                                         <div class="achievement-content">
-                                            <h5>Real-time Dashboard</h5>
-                                            <p>Built ops dashboard streaming live scan results and telemetry with alerts and one-click exports</p>
+                                            <h5>Reliability &amp; On-call</h5>
+                                            <p>Standardized health checks, structured logging, and error handling across all instrument-control services for faster incident detection; wrote runbooks and on-call playbooks</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fab fa-aws"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Cloud Operations</h5>
+                                            <p>Deployed and operated backend services on AWS (EC2, ECS, Lambda) with S3 and RDS for storage and ElastiCache (Redis) powering the real-time telemetry pipeline</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="achievement-card">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h5>Search &amp; Observability</h5>
+                                            <p>Used OpenSearch to index and search large volumes of scan data and centralize log aggregation across the instrument-control platform</p>
                                         </div>
                                     </div>
                                 </div>
@@ -169,16 +326,16 @@
                                 <h4><i class="fas fa-chart-bar"></i> Impact Metrics</h4>
                                 <div class="metrics-grid">
                                     <div class="metric-item">
-                                        <div class="metric-value">98%+</div>
-                                        <div class="metric-label">System Uptime</div>
-                                    </div>
-                                    <div class="metric-item">
-                                        <div class="metric-value">&lt;2 min</div>
-                                        <div class="metric-label">MTTR</div>
+                                        <div class="metric-value">7</div>
+                                        <div class="metric-label">Microservices Designed</div>
                                     </div>
                                     <div class="metric-item">
                                         <div class="metric-value">50%</div>
-                                        <div class="metric-label">Integration Time Reduction</div>
+                                        <div class="metric-label">Less Integration Effort</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">&lt;10 min</div>
+                                        <div class="metric-label">Instrument Bring-up</div>
                                     </div>
                                 </div>
                             </div>
@@ -228,31 +385,24 @@
                                 <h4><i class="fas fa-star"></i> Project Highlights</h4>
                                 <div class="highlight-list">
                                     <div class="highlight-item">
-                                        <i class="fas fa-mobile-alt"></i>
-                                        <div class="highlight-content">
-                                            <h5>Habit-Building App</h5>
-                                            <p>Designed and shipped web app to track user engagement across multiple applications</p>
-                                        </div>
-                                    </div>
-                                    <div class="highlight-item">
                                         <i class="fas fa-shopping-cart"></i>
                                         <div class="highlight-content">
                                             <h5>Social Shopping Platform</h5>
-                                            <p>Contributed to app with billions of product records across hundreds of thousands of stores</p>
+                                            <p>Contributed to a social shopping app with a product catalog of billions of records, aggregating offers across hundreds of thousands of stores; ramped up on React Native quickly in a large-scale, data-heavy codebase</p>
                                         </div>
                                     </div>
                                     <div class="highlight-item">
                                         <i class="fas fa-shield-alt"></i>
                                         <div class="highlight-content">
                                             <h5>Quality Assurance</h5>
-                                            <p>Achieved 98% test coverage with comprehensive unit and end-to-end testing</p>
+                                            <p>Implemented unit and end-to-end tests (Jest, Cypress, Detox), reaching 98% coverage with CI-required status checks</p>
                                         </div>
                                     </div>
                                     <div class="highlight-item">
                                         <i class="fas fa-cogs"></i>
                                         <div class="highlight-content">
-                                            <h5>CI/CD Pipeline</h5>
-                                            <p>Built automated pipelines reducing manual release effort and improving consistency</p>
+                                            <h5>CI/CD Pipelines</h5>
+                                            <p>Built GitHub Actions and Jenkins pipelines to run automated tests, produce signed APKs, and notify stakeholders on new builds, reducing manual release effort and improving release consistency</p>
                                         </div>
                                     </div>
                                 </div>
@@ -468,47 +618,59 @@
             <div class="footer-content">
                 <div class="footer-info">
                     <h3 class="footer-logo">Yasmine Cherif</h3>
-                    <p>Software Engineer & Full-Stack Developer</p>
-                    <p>Building the future, one line of code at a time.</p>
-                </div>
-                
-                <div class="footer-links">
-                    <div class="footer-section">
-                        <h4>Navigation</h4>
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="experience.html">Experience</a></li>
-                            <li><a href="projects.html">Projects</a></li>
-                        </ul>
-                    </div>
-                    
-                    <div class="footer-section">
-                        <h4>Connect</h4>
-                        <ul>
-                            <li><a href="https://medium.com/@yasminecherif" target="_blank">Blog</a></li>
-                            <li><a href="contact.html">Contact</a></li>
-                            <li><a href="https://github.com/CherifYasmine" target="_blank">GitHub</a></li>
-                            <li><a href="https://linkedin.com/in/yasmine-cherif-0498b01b3/" target="_blank">LinkedIn</a></li>
-                        </ul>
+                    <p class="footer-tagline">Software Engineer building backend, cloud, and real-time systems that run reliably in production.</p>
+                    <p class="footer-location"><i class="fas fa-map-marker-alt"></i> Netherlands</p>
+                    <div class="footer-social">
+                        <a href="https://github.com/CherifYasmine" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/yasmine-cherif-0498b01b3/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://medium.com/@yasminecherif" class="social-icon" target="_blank" rel="noopener" aria-label="Medium">
+                            <i class="fab fa-medium"></i>
+                        </a>
+                        <a href="mailto:yasmine.cherif9@gmail.com" class="social-icon" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
                     </div>
                 </div>
-                
-                <div class="footer-social">
-                    <a href="https://github.com/CherifYasmine" class="social-icon" target="_blank" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/yasmine-cherif-0498b01b3/" class="social-icon" target="_blank" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:yasmine.cherif9@gmail.com" class="social-icon" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
+
+                <nav class="footer-section" aria-label="Footer navigation">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://github.com/CherifYasmine" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/yasmine-cherif-0498b01b3/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://medium.com/@yasminecherif" target="_blank" rel="noopener">Blog</a></li>
+                        <li><a href="../assets/Yasmine_s_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-cta">
+                    <h4>Have a project in mind?</h4>
+                    <p>Whether it's a cloud migration, a backend system, or a real-time platform, let's talk.</p>
+                    <a href="contact.html" class="footer-cta-btn">
+                        <span>Get in touch</span>
+                        <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; 2025 Yasmine Cherif. All rights reserved.</p>
-                <p>Made with ❤️ and lots of ☕</p>
+                <p>&copy; <span class="footer-year">2026</span> Yasmine Cherif. All rights reserved.</p>
+                <a href="#" class="footer-top-link" aria-label="Back to top">
+                    Back to top <i class="fas fa-arrow-up"></i>
+                </a>
             </div>
         </div>
     </footer>

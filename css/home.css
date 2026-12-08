@@ -164,6 +164,8 @@
     font-weight: 600;
     margin-bottom: var(--space-6);
     line-height: 1.2;
+    /* Reserve two lines so longer typed phrases don't push the page down */
+    min-height: 2.4em;
 }
 
 .role-text {
@@ -234,6 +236,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    min-width: 0;
 }
 
 .code-window {
@@ -244,7 +247,8 @@
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     width: 100%;
-    max-width: 480px;
+    max-width: 560px;
+    min-width: 0;
 }
 
 .window-header {
@@ -278,25 +282,22 @@
 }
 
 .window-content {
-    padding: var(--space-6);
+    padding: var(--space-5) var(--space-6);
     font-family: var(--font-code);
-    font-size: 0.875rem;
-    line-height: 1.8;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .code-line {
     display: flex;
-    align-items: center;
-    margin-bottom: var(--space-2);
-    animation: typewriter 0.5s ease-out both;
+    align-items: baseline;
+    min-height: 1.75em;
+    animation: typewriter 0.4s ease-out both;
+    animation-delay: calc(0.8s + var(--ln, 0) * 0.09s);
 }
-
-.code-line:nth-child(1) { animation-delay: 1s; }
-.code-line:nth-child(2) { animation-delay: 1.2s; }
-.code-line:nth-child(3) { animation-delay: 1.4s; }
-.code-line:nth-child(4) { animation-delay: 1.6s; }
-.code-line:nth-child(5) { animation-delay: 1.8s; }
-.code-line:nth-child(6) { animation-delay: 2s; }
 
 @keyframes typewriter {
     from {
@@ -310,20 +311,38 @@
 }
 
 .line-number {
-    color: rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.25);
     margin-right: var(--space-4);
-    min-width: 20px;
+    min-width: 2ch;
     text-align: right;
+    user-select: none;
 }
 
 .code-text {
     color: rgba(255, 255, 255, 0.9);
+    white-space: pre;
 }
 
 .keyword { color: #ff79c6; }
 .class-name { color: #8be9fd; }
 .function { color: #50fa7b; }
 .string { color: #f1fa8c; }
+.self { color: #bd93f9; font-style: italic; }
+
+.code-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: rgba(255, 255, 255, 0.75);
+    animation: cursorBlink 1.1s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+    50% { opacity: 0; }
+}
 
 /* Scroll Indicator */
 .scroll-indicator {
@@ -408,16 +427,30 @@
 }
 
 .skills-preview {
+    --size: 460px;
+    --chip: 60px;
+    --outer-speed: 60s;
+    --inner-speed: 40s;
     position: relative;
-    width: 400px;
-    height: 400px;
+    width: var(--size);
+    height: var(--size);
 }
 
 .skill-orbit {
     position: relative;
     width: 100%;
     height: 100%;
-    animation: rotate 30s linear infinite;
+}
+
+/* Soft glow behind the orbit */
+.skill-orbit::before {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.18) 0%, rgba(118, 75, 162, 0.08) 45%, transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
 }
 
 @keyframes rotate {
@@ -425,62 +458,160 @@
     to { transform: rotate(360deg); }
 }
 
+/* Center hub */
+.orbit-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0.12), 0 0 0 22px rgba(102, 126, 234, 0.06), var(--shadow-xl);
+    z-index: 2;
+}
+
+.orbit-center-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+}
+
+.orbit-center-sub {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.85;
+}
+
+/* Rings */
+.orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(102, 126, 234, 0.3);
+    animation: rotate var(--speed) linear infinite;
+}
+
+.ring-outer {
+    --speed: var(--outer-speed);
+    --r: calc(var(--size) / 2 - var(--chip) / 2);
+    inset: calc(var(--chip) / 2);
+}
+
+.ring-inner {
+    --speed: var(--inner-speed);
+    --r: calc(var(--size) * 0.25);
+    --offset: 45deg;
+    inset: calc(50% - var(--size) * 0.25);
+    animation-direction: reverse;
+    border-color: rgba(118, 75, 162, 0.3);
+}
+
+/* Each item sits on its ring at an even angle */
 .skill-item {
     position: absolute;
-    width: 80px;
-    height: 80px;
+    top: 50%;
+    left: 50%;
+    width: var(--chip);
+    height: var(--chip);
+    margin: calc(var(--chip) / -2);
+    transform:
+        rotate(calc(var(--i) * 360deg / var(--n) + var(--offset, 0deg)))
+        translateY(calc(var(--r) * -1))
+        rotate(calc(var(--i) * -360deg / var(--n) - var(--offset, 0deg)));
+}
+
+/* Counter-rotation keeps icons upright while the ring spins */
+.skill-spin {
+    width: 100%;
+    height: 100%;
+    animation: rotate var(--speed) linear infinite reverse;
+}
+
+.ring-inner .skill-spin {
+    animation-direction: normal;
+}
+
+.skill-chip {
+    position: relative;
+    width: 100%;
+    height: 100%;
     background: var(--bg-primary);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2rem;
     box-shadow: var(--shadow-lg);
-    transition: all var(--transition-normal);
-    cursor: pointer;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    cursor: default;
+    outline: none;
 }
 
-.skill-item:hover {
-    transform: scale(1.1);
-    z-index: 10;
-}
-
-.skill-item.python {
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #3776ab;
-}
-
-.skill-item.javascript {
-    top: 25%;
-    right: 0;
-    color: #f7df1e;
-}
-
-.skill-item.react {
-    bottom: 25%;
-    right: 0;
-    color: #61dafb;
-}
-
-.skill-item.aws {
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
+.skill-chip .aws-icon {
     color: #ff9900;
 }
 
-.skill-item.docker {
-    bottom: 25%;
-    left: 0;
-    color: #2496ed;
+.skill-chip:hover,
+.skill-chip:focus-visible,
+.skill-chip.is-active {
+    transform: scale(1.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 28px -6px rgba(102, 126, 234, 0.45);
+    z-index: 10;
 }
 
-.skill-item.git {
-    top: 25%;
-    left: 0;
-    color: #f05032;
+/* Tooltip */
+.skill-chip::after {
+    content: attr(data-skill);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    background: #1a202c;
+    color: #fff;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-lg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.skill-chip:hover::after,
+.skill-chip:focus-visible::after,
+.skill-chip.is-active::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.skill-item:has(.skill-chip:hover),
+.skill-item:has(.skill-chip:focus-visible),
+.skill-item:has(.skill-chip.is-active),
+.orbit-ring:has(.skill-chip:hover),
+.orbit-ring:has(.skill-chip:focus-visible),
+.orbit-ring:has(.skill-chip.is-active) {
+    z-index: 10;
+}
+
+/* Pause everything while the visitor is looking at a skill */
+.skills-preview:hover .orbit-ring,
+.skills-preview:hover .skill-spin,
+.skills-preview:focus-within .orbit-ring,
+.skills-preview:focus-within .skill-spin {
+    animation-play-state: paused;
 }
 
 /* Services Section */
@@ -649,92 +780,6 @@
     transform: translateX(5px);
 }
 
-/* Footer */
-.footer {
-    background: var(--dark-bg-primary);
-    color: var(--dark-text-primary);
-    padding: var(--space-24) 0 var(--space-8);
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: var(--space-12);
-    margin-bottom: var(--space-12);
-}
-
-.footer-logo {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: var(--space-4);
-}
-
-.footer-info p {
-    color: var(--dark-text-secondary);
-    margin-bottom: var(--space-3);
-}
-
-.footer-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-}
-
-.footer-section h4 {
-    font-size: 1.125rem;
-    margin-bottom: var(--space-4);
-    color: var(--dark-text-primary);
-}
-
-.footer-section ul {
-    list-style: none;
-}
-
-.footer-section li {
-    margin-bottom: var(--space-3);
-}
-
-.footer-section a {
-    color: var(--dark-text-secondary);
-    transition: color var(--transition-fast);
-}
-
-.footer-section a:hover {
-    color: var(--primary-color);
-}
-
-.footer-social {
-    display: flex;
-    gap: var(--space-4);
-    justify-content: center;
-}
-
-.footer-social .social-icon {
-    background: var(--dark-bg-secondary);
-    border-color: var(--dark-border);
-}
-
-.footer-social .social-icon:hover {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-.footer-bottom {
-    text-align: center;
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--dark-border);
-}
-
-.footer-bottom p {
-    color: var(--dark-text-secondary);
-    margin-bottom: var(--space-2);
-}
-
 /* Responsive Design */
 @media (max-width: 1024px) {
     .hero-content {
@@ -748,17 +793,6 @@
         gap: var(--space-12);
     }
     
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: var(--space-8);
-        text-align: center;
-    }
-    
-    .footer-links {
-        grid-template-columns: 1fr 1fr;
-        max-width: 400px;
-        margin: 0 auto;
-    }
 }
 
 @media (max-width: 768px) {
@@ -793,12 +827,23 @@
         grid-template-columns: 1fr;
     }
     
-    .footer-links {
-        grid-template-columns: 1fr;
-    }
-    
     .geometric-shape {
         display: none;
+    }
+
+    .skills-preview {
+        --size: 380px;
+        --chip: 52px;
+    }
+
+    .skill-chip {
+        font-size: 1.6rem;
+        border-radius: 14px;
+    }
+
+    .orbit-center {
+        width: 100px;
+        height: 100px;
     }
 }
 
@@ -820,19 +865,36 @@
     }
     
     .window-content {
-        padding: var(--space-4);
-        font-size: 0.75rem;
+        padding: var(--space-4) var(--space-3);
+        font-size: 0.66rem;
+    }
+
+    .line-number {
+        margin-right: var(--space-3);
     }
     
     .skills-preview {
-        width: 250px;
-        height: 250px;
+        --size: 300px;
+        --chip: 46px;
     }
-    
-    .skill-item {
-        width: 50px;
-        height: 50px;
-        font-size: 1.25rem;
+
+    .skill-chip {
+        font-size: 1.4rem;
+        border-radius: 12px;
+    }
+
+    .orbit-center {
+        width: 84px;
+        height: 84px;
+        box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.12), var(--shadow-xl);
+    }
+
+    .orbit-center-label {
+        font-size: 1rem;
+    }
+
+    .orbit-center-sub {
+        font-size: 0.55rem;
     }
 }
 
@@ -845,7 +907,9 @@
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .geometric-shape,
-    .skill-orbit,
+    .code-cursor,
+    .orbit-ring,
+    .skill-spin,
     .code-rain,
     .typing-animation::after {
         animation: none;
@@ -890,7 +954,16 @@
     border-color: var(--dark-border);
 }
 
-[data-theme="dark"] .skill-item {
+[data-theme="dark"] .skill-chip {
     background: var(--dark-bg-tertiary);
-    /* color: var(--dark-text-primary); */
+    border-color: var(--dark-border);
+}
+
+/* Dark-colored brand icons need a lighter tint on dark chips */
+[data-theme="dark"] .skill-chip .devicon-githubactions-plain.colored {
+    color: #6cb6ff;
+}
+
+[data-theme="dark"] .skill-chip .devicon-postgresql-plain.colored {
+    color: #7fb2e5;
 }

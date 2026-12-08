@@ -794,6 +794,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // console.log(`🚀 Portfolio loaded successfully! Current page: ${currentPage}`);
 });
 
+// Keep the footer copyright year current
+document.querySelectorAll('.footer-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+});
+
 // Export utilities and classes for use in other scripts
 window.Utils = Utils;
 window.Navigation = Navigation;

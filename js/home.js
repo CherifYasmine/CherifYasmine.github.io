@@ -66,58 +66,23 @@ class HomePageController {
     }
 
     // Skill Orbit Interaction
+    // Hover pausing and tooltips are pure CSS; this adds tap-to-show for touch screens.
     setupSkillOrbitInteraction() {
-        const skillItems = document.querySelectorAll('.skill-item');
-        const skillOrbit = document.querySelector('.skill-orbit');
-        
-        skillItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                skillOrbit.style.animationPlayState = 'paused';
-                this.showSkillTooltip(item);
-            });
-            
-            item.addEventListener('mouseleave', () => {
-                skillOrbit.style.animationPlayState = 'running';
-                this.hideSkillTooltip();
+        const chips = document.querySelectorAll('.skill-chip');
+        if (!chips.length) return;
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const wasActive = chip.classList.contains('is-active');
+                chips.forEach(c => c.classList.remove('is-active'));
+                if (!wasActive) chip.classList.add('is-active');
             });
         });
-    }
 
-    showSkillTooltip(item) {
-        const skillName = item.getAttribute('data-skill');
-        if (!skillName) return;
-
-        // Remove existing tooltip
-        this.hideSkillTooltip();
-
-        const tooltip = document.createElement('div');
-        tooltip.className = 'skill-tooltip';
-        tooltip.textContent = skillName;
-        tooltip.style.cssText = `
-            position: absolute;
-            bottom: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--dark-bg-primary);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            white-space: nowrap;
-            z-index: 1000;
-            pointer-events: none;
-            animation: fadeInUp 0.3s ease-out;
-        `;
-
-        item.appendChild(tooltip);
-    }
-
-    hideSkillTooltip() {
-        const existingTooltip = document.querySelector('.skill-tooltip');
-        if (existingTooltip) {
-            existingTooltip.remove();
-        }
+        document.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('is-active'));
+        });
     }
 
     // Code Rain Effect Enhancement
@@ -444,7 +409,8 @@ class HomePageController {
                     transition-duration: 0.1s !important;
                 }
                 .reduce-animations .geometric-shape,
-                .reduce-animations .skill-orbit,
+                .reduce-animations .orbit-ring,
+                .reduce-animations .skill-spin,
                 .reduce-animations .code-rain {
                     animation: none !important;
                 }
